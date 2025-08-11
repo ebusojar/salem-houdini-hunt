@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Houdini Escape Hunt – Stage 3</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background-color: #0a244d;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+        h1 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .puzzle-content {
+            margin-bottom: 1rem;
+        }
+        .keys {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .key-btn {
+            flex: 1 1 calc(33.333% - 1rem);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid #0a244d;
+            border-radius: 4px;
+            background-color: #fff;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: background-color 0.2s;
+        }
+        .key-btn img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .key-btn:hover {
+            background-color: #e7ebf3;
+        }
+        #result {
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        .hint-section {
+            margin-top: 1.5rem;
+        }
+        .hint-title {
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 0.25rem;
+            color: #0a244d;
+        }
+        .hint {
+            margin-bottom: 0.75rem;
+            border-left: 4px solid #0a244d;
+            padding-left: 0.5rem;
+            display: none;
+            background-color: #e7ebf3;
+        }
+        .hint p {
+            margin: 0.5rem 0;
+        }
+        .prize-image {
+            margin-top: 1rem;
+            width: 100%;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Stage&nbsp;3 – Find Houdini’s Key</h1>
+    </div>
+    <div class="container">
+        <div class="puzzle-content">
+            <p>Houdini needs the right key to escape. Three keys are laid out before you, but only one will unlock the cell. Tap the key you think is correct.</p>
+            <div class="keys">
+                <!-- Each key is a button with an image -->
+                <div class="key-btn" onclick="chooseKey(0)" aria-label="Key option one">
+                    <img src="https://source.unsplash.com/400x300/?key,old" alt="Old bronze key">
+                </div>
+                <div class="key-btn" onclick="chooseKey(1)" aria-label="Key option two">
+                    <img src="https://source.unsplash.com/400x300/?vintage-key" alt="Vintage iron key">
+                </div>
+                <div class="key-btn" onclick="chooseKey(2)" aria-label="Key option three">
+                    <img src="https://source.unsplash.com/400x300/?skeleton-key" alt="Skeleton key">
+                </div>
+            </div>
+            <div id="result" role="status" aria-live="polite"></div>
+        </div>
+        <div class="hint-section">
+            <p class="hint-title" onclick="toggleHint(1)">Hint 1 (tap to reveal)</p>
+            <div class="hint" id="hint1">
+                <p>The correct key looks old but still solid enough to open a sturdy lock.</p>
+            </div>
+            <p class="hint-title" onclick="toggleHint(2)">Hint 2 (tap to reveal)</p>
+            <div class="hint" id="hint2">
+                <p>It’s not the ornate, delicate skeleton key.</p>
+            </div>
+            <p class="hint-title" onclick="toggleHint(3)">Solution (tap to reveal)</p>
+            <div class="hint" id="hint3">
+                <p>The middle key is correct!</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        // index of the correct key (0-based)
+        const correctKeyIndex = 1;
+        function toggleHint(n) {
+            const hintDiv = document.getElementById('hint' + n);
+            if (hintDiv.style.display === 'block') {
+                hintDiv.style.display = 'none';
+            } else {
+                hintDiv.style.display = 'block';
+            }
+        }
+        function chooseKey(idx) {
+            const resultDiv = document.getElementById('result');
+            const existingPrize = document.getElementById('prize');
+            if (existingPrize) existingPrize.remove();
+            if (idx === correctKeyIndex) {
+                resultDiv.textContent = 'Well done! You chose the right key and freed Houdini.';
+                const prize = document.createElement('div');
+                prize.id = 'prize';
+                prize.innerHTML = '<p>Here’s a reward for your keen eye:</p><img src="https://source.unsplash.com/800x400/?magic,fireworks" alt="Magical fireworks image" class="prize-image"><p><a href="stage4.html">Proceed to Stage 4</a></p>';
+                document.querySelector('.container').appendChild(prize);
+            } else {
+                resultDiv.textContent = 'That key doesn’t fit. Try a different one!';
+            }
+        }
+    </script>
+</body>
+</html>

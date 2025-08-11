@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Houdini Escape Hunt – Stage 1</title>
+    <style>
+        /* Reusable styles for all stages */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background-color: #0a244d;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+        h1 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .puzzle-content {
+            margin-bottom: 1rem;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 0.5rem;
+            font-size: 1rem;
+            margin-top: 0.25rem;
+        }
+        button {
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            background-color: #0a244d;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #183f73;
+        }
+        #result {
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        .hint-section {
+            margin-top: 1.5rem;
+        }
+        .hint-title {
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 0.25rem;
+            color: #0a244d;
+        }
+        .hint {
+            margin-bottom: 0.75rem;
+            border-left: 4px solid #0a244d;
+            padding-left: 0.5rem;
+            display: none;
+            background-color: #e7ebf3;
+        }
+        .hint p {
+            margin: 0.5rem 0;
+        }
+        .letters {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .letter-box {
+            background-color: #fff;
+            border: 2px solid #0a244d;
+            border-radius: 4px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0a244d;
+        }
+        .prize-image {
+            margin-top: 1rem;
+            width: 100%;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Stage&nbsp;1 – Unscramble the City</h1>
+    </div>
+    <div class="container">
+        <div class="puzzle-content">
+            <p>Houdini is waiting for you in a famous Massachusetts city, but the letters got all mixed up! Rearrange the letters below to find the city where this hunt is set.</p>
+            <div class="letters" aria-label="Scrambled letters S, A, L, E, M">
+                <div class="letter-box" aria-hidden="true">S</div>
+                <div class="letter-box" aria-hidden="true">A</div>
+                <div class="letter-box" aria-hidden="true">L</div>
+                <div class="letter-box" aria-hidden="true">E</div>
+                <div class="letter-box" aria-hidden="true">M</div>
+            </div>
+            <p><strong>Type your answer below (case doesn't matter):</strong></p>
+            <input type="text" id="answer" aria-label="Your answer">
+            <button onclick="checkAnswer()">Submit</button>
+            <div id="result" role="status" aria-live="polite"></div>
+        </div>
+        <!-- Hint Section -->
+        <div class="hint-section">
+            <p class="hint-title" onclick="toggleHint(1)">Hint 1 (tap to reveal)</p>
+            <div class="hint" id="hint1">
+                <p>The letters spell the location of this treasure hunt.</p>
+            </div>
+            <p class="hint-title" onclick="toggleHint(2)">Hint 2 (tap to reveal)</p>
+            <div class="hint" id="hint2">
+                <p>This city is famous for its 17th‑century witch trials.</p>
+            </div>
+            <p class="hint-title" onclick="toggleHint(3)">Hint 3 (tap to reveal)</p>
+            <div class="hint" id="hint3">
+                <p>The city's name starts with the letter “S” and ends with “M.”</p>
+            </div>
+            <p class="hint-title" onclick="toggleHint(4)">Solution (tap to reveal)</p>
+            <div class="hint" id="hint4">
+                <p>The answer is <strong>SALEM</strong>.</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        // correct answer for this stage
+        const correctAnswer = 'salem';
+
+        function toggleHint(n) {
+            const hintDiv = document.getElementById('hint' + n);
+            if (hintDiv.style.display === 'block') {
+                hintDiv.style.display = 'none';
+            } else {
+                hintDiv.style.display = 'block';
+            }
+        }
+
+        function checkAnswer() {
+            const userAnswer = document.getElementById('answer').value.trim().toLowerCase();
+            const resultDiv = document.getElementById('result');
+            // clear any previous prize image
+            const existingPrize = document.getElementById('prize');
+            if (existingPrize) existingPrize.remove();
+            if (userAnswer === correctAnswer) {
+                resultDiv.innerHTML = 'Correct! You found the city.';
+                // reveal link to next stage and a prize image
+                const prize = document.createElement('div');
+                prize.id = 'prize';
+                prize.innerHTML = '<p>Here is your first magic prize!</p><img src="https://source.unsplash.com/800x400/?magic,mystery" alt="Magic prize image" class="prize-image"><p><a href="stage2.html">Proceed to Stage 2</a></p>';
+                document.querySelector('.container').appendChild(prize);
+            } else {
+                resultDiv.textContent = 'Not quite! Try again.';
+            }
+        }
+    </script>
+</body>
+</html>

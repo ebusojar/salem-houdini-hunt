@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Houdini Escape Hunt – Stage 5 (Final)</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background-color: #0a244d;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+        h1 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .puzzle-content {
+            margin-bottom: 1rem;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 0.5rem;
+            font-size: 1rem;
+            margin-top: 0.25rem;
+        }
+        button {
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            background-color: #0a244d;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #183f73;
+        }
+        #result {
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        .hint-section {
+            margin-top: 1.5rem;
+        }
+        .hint-title {
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 0.25rem;
+            color: #0a244d;
+        }
+        .hint {
+            margin-bottom: 0.75rem;
+            border-left: 4px solid #0a244d;
+            padding-left: 0.5rem;
+            display: none;
+            background-color: #e7ebf3;
+        }
+        .hint p {
+            margin: 0.5rem 0;
+        }
+        .prize-image {
+            margin-top: 1rem;
+            width: 100%;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Stage&nbsp;5 – Final Challenge</h1>
+    </div>
+    <div class="container">
+        <div class="puzzle-content">
+            <p>This is the final challenge! What’s the six‑letter word that describes Houdini’s speciality and what you’ve been trying to do throughout this hunt?</p>
+            <p><strong>Type your answer:</strong></p>
+            <input type="text" id="answer" aria-label="Your answer">
+            <button onclick="checkAnswer()">Submit</button>
+            <div id="result" role="status" aria-live="polite"></div>
+        </div>
+        <div class="hint-section">
+            <p class="hint-title" onclick="toggleHint(1)">Hint 1 (tap to reveal)</p>
+            <div class="hint" id="hint1">
+                <p>It’s what you do when you get out of a room or a situation.</p>
+            </div>
+            <p class="hint-title" onclick="toggleHint(2)">Hint 2 (tap to reveal)</p>
+            <div class="hint" id="hint2">
+                <p>Many mystery games and rooms use this word in their title.</p>
+            </div>
+            <p class="hint-title" onclick="toggleHint(3)">Solution (tap to reveal)</p>
+            <div class="hint" id="hint3">
+                <p>The final answer is <strong>ESCAPE</strong>.</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const correctAnswer = 'escape';
+        function toggleHint(n) {
+            const hintDiv = document.getElementById('hint' + n);
+            if (hintDiv.style.display === 'block') {
+                hintDiv.style.display = 'none';
+            } else {
+                hintDiv.style.display = 'block';
+            }
+        }
+        function checkAnswer() {
+            const userAnswer = document.getElementById('answer').value.trim().toLowerCase();
+            const resultDiv = document.getElementById('result');
+            const existingPrize = document.getElementById('prize');
+            if (existingPrize) existingPrize.remove();
+            if (userAnswer === correctAnswer) {
+                resultDiv.innerHTML = 'Congratulations! You have completed the Houdini Escape Hunt.';
+                const prize = document.createElement('div');
+                prize.id = 'prize';
+                prize.innerHTML = '<p>As a finale, here’s a special reveal:</p><img src="https://source.unsplash.com/800x400/?celebration,magic" alt="Celebratory magic image" class="prize-image"><p><strong>You’ve mastered Houdini’s art of escape!</strong></p><p>Thank you for playing. Feel free to share your success with friends and family!</p>';
+                document.querySelector('.container').appendChild(prize);
+            } else {
+                resultDiv.textContent = 'That’s not quite right. Keep thinking about what Houdini did best.';
+            }
+        }
+    </script>
+</body>
+</html>
